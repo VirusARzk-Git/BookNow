@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookNow</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎬 BookNow</h1>
+            <!-- <p class="subtitle">C++ Backend with Concurrency Control</p> -->
+        </header>
+
+        <!-- Step 1: Movies -->
+        <section id="movies-section" class="section">
+            <h2>Now Showing</h2>
+            <div class="movies-grid" id="movies-grid"></div>
+        </section>
+
+        <!-- Step 2: Shows -->
+        <section id="shows-section" class="section hidden">
+            <button class="back-btn" onclick="goBack('movies')">&larr; Back to Movies</button>
+            <h2 id="selected-movie-title">Shows</h2>
+            <div class="shows-list" id="shows-list"></div>
+        </section>
+
+        <!-- Step 3: Seat Selection -->
+        <section id="seats-section" class="section hidden">
+            <button class="back-btn" onclick="goBack('shows')">&larr; Back to Shows</button>
+            <h2 id="selected-show-title">Select Seats</h2>
+            
+            <div class="screen-container">
+                <div class="screen">SCREEN</div>
+            </div>
+
+            <div class="seat-legend">
+                <span><div class="seat-box available"></div> Available</span>
+                <span><div class="seat-box selected"></div> Selected</span>
+                <span><div class="seat-box booked"></div> Booked</span>
+            </div>
+
+            <div class="seats-grid" id="seats-grid"></div>
+
+            <div class="booking-summary" id="booking-summary">
+                <div class="summary-row">
+                    <span>Selected Seats:</span>
+                    <span id="selected-seats-list">None</span>
+                </div>
+                <div class="summary-row">
+                    <span>Total:</span>
+                    <span id="total-amount">₹0</span>
+                </div>
+                <button type="button" id="book-btn" class="btn btn-primary" disabled onclick="proceedToBook(event); return false;">
+                    Book Now
+                </button>
+            </div>
+        </section>
+
+        <!-- Step 4: Payment Confirmation -->
+        <section id="payment-section" class="section hidden">
+            <div class="payment-card">
+                <h2>🎫 Confirm Your Booking</h2>
+                <div class="payment-timer">
+                    <span>⏱️ Book your seats within: </span>
+                    <span id="lock-timer" class="timer">5:00</span>
+                </div>
+                
+                <div class="booking-details">
+                    <div class="detail-row">
+                        <span class="detail-label">Movie</span>
+                        <span id="payment-movie" class="detail-value"></span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Theatre</span>
+                        <span id="payment-theatre" class="detail-value"></span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Show Time</span>
+                        <span id="payment-time" class="detail-value"></span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Date</span>
+                        <span id="payment-date" class="detail-value"></span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Seats</span>
+                        <span id="payment-seats" class="detail-value"></span>
+                    </div>
+                    <div class="detail-row total-row">
+                        <span class="detail-label">Total Amount</span>
+                        <span id="payment-total" class="detail-value"></span>
+                    </div>
+                </div>
+
+                <div class="payment-actions">
+                    <button class="btn btn-secondary" onclick="cancelPayment()">Cancel</button>
+                    <button class="btn btn-primary" onclick="confirmPayment()">💳 Pay Now</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Booking Confirmation -->
+        <section id="confirmation-section" class="section hidden">
+            <div class="confirmation-card">
+                <div class="success-icon">✓</div>
+                <h2>Booking Confirmed!</h2>
+                <p>Booking ID: <strong id="booking-id"></strong></p>
+                <p>Seats: <strong id="confirmed-seats"></strong></p>
+                <p>Amount Paid: <strong id="confirmed-amount"></strong></p>
+                <button class="btn btn-primary" onclick="resetApp()">Book More Tickets</button>
+            </div>
+        </section>
+
+        <!-- Connection Status -->
+        <div class="connection-status" id="connection-status">
+            <span class="status-dot"></span>
+            <span class="status-text">Checking server...</span>
+        </div>
+
+        <!-- Concurrency Log -->
+        <div class="log-panel">
+            <h3>🔒 Concurrency Log</h3>
+            <div class="log-content" id="log-content"></div>
+        </div>
+    </div>
+
+    <!-- Loading Modal -->
+    <div class="modal" id="loading-modal">
+        <div class="modal-content loading-modal">
+            <div class="spinner"></div>
+            <p id="loading-text">Processing...</p>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

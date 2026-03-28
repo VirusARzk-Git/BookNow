@@ -1,0 +1,23 @@
+# Build artifacts
+*.exe
+*.o
+*.obj
+
+# SQLite database files
+*.db
+*.db-shm
+*.db-wal
+
+# SQLite source (added in setup.ps1)
+backend/sqlite3.c
+backend/sqlite3.h
+
+# VS Code
+.vscode/
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# Logs
+*.log
